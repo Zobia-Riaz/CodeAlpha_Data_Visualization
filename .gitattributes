@@ -1,0 +1,2 @@
+# The dashboard is generated output, so leave it out of the GitHub language bar
+dashboard/*.html linguist-detectable=false
