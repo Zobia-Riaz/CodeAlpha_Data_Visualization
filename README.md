@@ -17,6 +17,16 @@ into charts, two dashboards and a short [data story](reports/data_story.md).
 
 ![Overview dashboard](images/00_overview_dashboard.png)
 
+##  Task requirements
+
+| Requirement | Where |
+|---|---|
+| Turn raw data into charts, graphs and dashboards | [`images/`](images), [`dashboard/`](dashboard) |
+| Use Matplotlib and Seaborn | [`src/charts.py`](src/charts.py), plus Plotly for the interactive view |
+| Design clear visuals that reveal insights | Titles state the finding, one consistent palette |
+| Data story that supports decisions | [`reports/data_story.md`](reports/data_story.md) |
+| Portfolio of visualizations | [Gallery](#gallery) |
+
 ##  Key insights
 
 | Finding | Value |
