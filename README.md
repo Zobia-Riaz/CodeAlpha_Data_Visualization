@@ -12,7 +12,7 @@
 </div>
 
 Who emits the world's CO₂, what is changing, and where could action matter most?
-This project turns 1990–2024 data from [Our World in Data](https://github.com/owid/co2-data)
+This project turns 2006–2025 data from [Our World in Data](https://github.com/owid/co2-data)
 into charts, two dashboards and a short [data story](reports/data_story.md).
 
 ![Overview dashboard](images/00_overview_dashboard.png)
@@ -31,10 +31,10 @@ into charts, two dashboards and a short [data story](reports/data_story.md).
 
 | Finding | Value |
 |---|---|
-| Global CO₂ in 2024 | **38.6 Gt** (+70% since 1990) |
+| Global CO₂ in 2025 | **39.0 Gt** (+28% since 2006) |
 | Share from China, United States and India | **53%** |
 | Pakistan per person vs world average | **0.8 t vs 4.7 t** |
-| Large countries with GDP up and CO₂ down, 2005–2022 | **17 of 91** |
+| Large countries with GDP up and CO₂ down, 2006–2022 | **21 of 91** |
 
 ##  Gallery
 
@@ -63,7 +63,7 @@ pip install -r requirements-dev.txt
 python -m pytest            # data checks
 ```
 
-`--refresh` keeps the study period at 1990–2024. Published figures can be revised,
+`--refresh` keeps the study period at 2006–2025. Published figures can be revised,
 so the summary table above reflects the snapshot saved in this repository.
 
 ##  Structure
@@ -89,6 +89,7 @@ so the summary table above reflects the snapshot saved in this repository.
 - Covers fossil fuel and industry CO₂ only: no land-use change or other greenhouse gases.
 - Emissions are counted where they occur, not where goods are consumed.
 - GDP data ends in 2022.
+- 2025 figures are early estimates and may be revised.
 - The decoupling chart shows a pattern, not its cause.
 
 ##  Data licence

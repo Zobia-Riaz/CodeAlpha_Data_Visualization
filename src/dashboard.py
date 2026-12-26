@@ -72,7 +72,7 @@ def build_dashboard(df, out: Path, plotly_js="cdn"):
     tiles = [(f"{n['world_latest_gt']:.1f} Gt", f"Global CO2, {LAST_YEAR}"),
              (f"+{n['world_growth']:.0f}%", f"Growth since {FIRST_YEAR}"),
              (f"{n['top3_share']:.0f}%", "From the top 3 countries"),
-             (f"{n['decoupled']} / {n['decoupling_total']}", "Large countries: GDP up, CO2 down (2005-22)")]
+             (f"{n['decoupled']} / {n['decoupling_total']}", "Large countries: GDP up, CO2 down (2006-22)")]
     panels = [("Where emissions per person are highest", f"{LAST_YEAR}; colour scale capped at 20 t", _world_map(df)),
               ("What the world burns", "Billion tonnes by source", _fuels(df)),
               ("Country explorer", "Choose a country and compare it with the world average", _explorer(df))]

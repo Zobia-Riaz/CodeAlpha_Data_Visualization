@@ -7,7 +7,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 URL = "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
 CLEAN_PATH = ROOT / "data" / "co2_clean.csv"
-FIRST_YEAR, LAST_YEAR = 1990, 2024
+FIRST_YEAR, LAST_YEAR = 2006, 2025
 SOURCES = ["coal_co2", "oil_co2", "gas_co2", "cement_co2", "flaring_co2", "other_industry_co2"]
 COLUMNS = ["country", "iso_code", "year", "population", "gdp", "co2", "co2_per_capita",
            "share_global_co2", *SOURCES]

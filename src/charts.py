@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.ticker import MaxNLocator
 
 from .data import FIRST_YEAR, LAST_YEAR, countries
 from .insights import GDP_END, PEAK_BASE, decoupling_table, fuel_mix, headline_numbers, series
@@ -17,6 +18,7 @@ def _stacked_fuels(ax, mix, unit=1.0):
     ax.stackplot(mix.index, (mix / unit).T, labels=mix.columns, colors=FUEL_COLORS,
                  edgecolor="white", linewidth=1)
     ax.set_xlim(FIRST_YEAR, LAST_YEAR)
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))  # whole years only
     ax.grid(axis="x", visible=False)
     ax.set_ylim(0, (mix.sum(axis=1).max() / unit) * 1.2)  # headroom keeps the legend off the data
     ax.legend(loc="upper left", ncols=5, frameon=False, fontsize=9.5,
@@ -60,7 +62,7 @@ def share_shift(df, out: Path):
         ax.annotate(f"{SHORT.get(name, name)} {s.iloc[-1]:.0f}%", (LAST_YEAR, s.iloc[-1]),
                     xytext=(8, 0), textcoords="offset points", va="center")
     ax.set_xlim(FIRST_YEAR, LAST_YEAR + 7)
-    ax.set_xticks(range(FIRST_YEAR, LAST_YEAR, 5))
+    ax.set_xticks(range(FIRST_YEAR, LAST_YEAR, 3))
     ax.set_ylim(0, 35)
     ax.legend(frameon=False, loc="upper left", ncols=4)
     save(fig, out / "03_share_shift.png")
@@ -83,7 +85,7 @@ def per_capita(df, out: Path):
 
 def per_capita_heatmap(df, out: Path):
     top = countries(df).query("year == @LAST_YEAR").nlargest(15, "co2")["country"]
-    years = [1990, 1995, 2000, 2005, 2010, 2015, 2020, LAST_YEAR]
+    years = [FIRST_YEAR, 2009, 2012, 2015, 2018, 2021, 2023, LAST_YEAR]
     table = (df[df["country"].isin(top) & df["year"].isin(years)]
              .pivot(index="country", columns="year", values="co2_per_capita")
              .sort_values(LAST_YEAR, ascending=False))
@@ -164,6 +166,7 @@ def overview(df, out: Path):
         s = series(df, name)["share_global_co2"]
         ax.plot(s.index, s, color=color, linewidth=2.2, label=SHORT.get(name, name))
     ax.set_ylim(0, 40)
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.legend(frameon=False, ncols=4, fontsize=9, loc="upper left")
     ax.set_title("Share of global CO2 (%)", loc="left", fontweight="bold")
 

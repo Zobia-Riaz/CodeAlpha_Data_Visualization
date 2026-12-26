@@ -3,7 +3,7 @@ import pandas as pd
 
 from .data import FIRST_YEAR, LAST_YEAR, SOURCES, countries
 
-PEAK_BASE, GDP_END = 2005, 2022  # GDP in this dataset ends in 2022
+PEAK_BASE, GDP_END = FIRST_YEAR, 2022  # GDP in this dataset ends in 2022
 
 
 def series(df: pd.DataFrame, name: str) -> pd.DataFrame:
@@ -11,7 +11,7 @@ def series(df: pd.DataFrame, name: str) -> pd.DataFrame:
 
 
 def decoupling_table(df: pd.DataFrame) -> pd.DataFrame:
-    """Change in GDP and CO2, 2005-2022, for countries with over 10 million people."""
+    """Change in GDP and CO2, 2006-2022, for countries with over 10 million people."""
     c = countries(df)
     start = c[c["year"] == PEAK_BASE].set_index("country")
     end = c[c["year"] == GDP_END].set_index("country")
@@ -43,7 +43,7 @@ def headline_numbers(df: pd.DataFrame) -> dict:
         "pak_growth": (pak.loc[LAST_YEAR, "co2"] / pak.loc[FIRST_YEAR, "co2"] - 1) * 100,
         "pak_oil_gas": (pak.loc[LAST_YEAR, "oil_co2"] + pak.loc[LAST_YEAR, "gas_co2"])
         / pak.loc[LAST_YEAR, "co2"] * 100,
-        "pak_coal_2005": pak.loc[PEAK_BASE, "coal_co2"] / pak.loc[PEAK_BASE, "co2"] * 100,
+        "pak_coal_first": pak.loc[FIRST_YEAR, "coal_co2"] / pak.loc[FIRST_YEAR, "co2"] * 100,
         "pak_coal_latest": pak.loc[LAST_YEAR, "coal_co2"] / pak.loc[LAST_YEAR, "co2"] * 100,
         "decoupled": int(dec["decoupled"].sum()),
         "decoupling_total": len(dec),
